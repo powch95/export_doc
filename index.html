@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BetterPrice 무역서류 자동화 v31 (NAS 저장 · PI / CI / PL)</title>
+  <title>Export Document Management System</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -720,8 +720,7 @@
 
 <header class="topbar">
   <div class="brand-title">
-    <span>BetterPrice Export Docs v31 · NAS</span>
-    <span class="badge">BPMALL.CO.KR</span>
+    <span>Export Document Management System</span>
   </div>
   <div class="onedrive-status">
     <span id="odStatusText">NAS 저장 폴더: 미연결 (브라우저 자동저장 + JSON 백업 활성)</span>
@@ -747,7 +746,10 @@
       <div class="sec-box">
         <div class="sec-title">
           <span>문서 기본 정보 &amp; 번호 (자동채번 + 직접수정)</span>
-          <button class="btn btn-sm" onclick="startNewDoc()">+ 다음 번호 자동채번</button>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-danger" onclick="resetCurrentDocForm(true)">초기화</button>
+            <button class="btn btn-sm" onclick="startNewDoc()">+ 다음 번호 자동채번</button>
+          </div>
         </div>
         <div class="form-grid">
           <div>
@@ -1413,6 +1415,48 @@ function saveCurrentShipperAsDefault() {
   document.getElementById("compAddr").value = sAddr;
   persistLocal();
   alert("현재 입력된 SHIPPER 정보가 회사 기본값으로 저장되었습니다.");
+}
+
+function resetCurrentDocForm(askConfirm) {
+  if (askConfirm && !confirm("작성 중인 서류 입력 내용을 모두 초기화할까요?")) {
+    return;
+  }
+  const todayIso = new Date().toISOString().slice(0, 10);
+  state.currentDoc = {
+    docNo: "",
+    dateIso: todayIso,
+    ciDateIso: todayIso,
+    currency: "KRW",
+    piLangMode: "EN",
+    packingMode: "PALLET",
+    buyerId: "",
+    shipperName: "",
+    shipperAddress: "",
+    buyerText: "",
+    consigneeText: "",
+    notifyText: "",
+    portLoading: "",
+    portDest: "",
+    carrierText: "",
+    sailingDateIso: todayIso,
+    incoterm: "FCA",
+    incotermPlace: "",
+    bookingNo: "",
+    yardId: "",
+    yardAddress: "",
+    yardPhone: "",
+    yardContact: "",
+    yardNotes: "",
+    paymentTerms: "",
+    remarksText: "",
+    pallets: [],
+    boxes: [],
+    items: []
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {}
+  initUI();
 }
 
 function syncFormToCurrentDoc() {
