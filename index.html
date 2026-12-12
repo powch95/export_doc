@@ -527,31 +527,180 @@
     }
     .small-muted { font-size: 11px; color: var(--muted); }
 
+    .print-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+    .print-modal-backdrop.open {
+      display: flex;
+    }
+    .print-modal-card {
+      background: #fff;
+      color: #0f172a;
+      width: 400px;
+      max-width: 95vw;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+      border: 1px solid #cbd5e1;
+    }
+    .print-modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    .print-modal-desc {
+      font-size: 12px;
+      color: #475569;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    .print-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .print-choice-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .print-choice-item input[type="radio"] {
+      width: auto;
+      margin: 0;
+    }
+    .print-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    #printMultiContainer {
+      display: none;
+    }
+
     @media print {
-      body { background: #fff; }
-      #lockScreen, header.topbar, .editor-pane, .preview-toolbar { display: none !important; }
-      .workspace { display: block; }
-      .preview-pane { padding: 0; max-height: none; overflow: visible; display: block; }
       html, body {
-        width: 210mm;
-        height: 297mm;
+        width: 210mm !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
+        background: #fff !important;
       }
-      .a4-sheet {
+      #lockScreen, header.topbar, .editor-pane, .preview-toolbar, #printChoiceModal {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        min-height: 0 !important;
+      }
+      .preview-pane {
+        padding: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      body.print-single-mode #a4Sheet {
+        display: flex !important;
         width: 210mm !important;
-        height: 297mm !important;
-        min-height: 297mm !important;
-        max-height: 297mm !important;
+        height: 294mm !important;
+        min-height: 0 !important;
+        max-height: 294mm !important;
         box-shadow: none !important;
-        padding: 10mm 11mm 9mm !important;
+        padding: 8.5mm 10.5mm 8mm !important;
+        margin: 0 !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid !important;
+        break-after: avoid !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.print-single-mode #printMultiContainer {
+        display: none !important;
+      }
+      body.print-multi-mode #a4Sheet {
+        display: none !important;
+      }
+      body.print-multi-mode #printMultiContainer {
+        display: block !important;
+      }
+      body.print-multi-mode .print-page-sheet {
+        width: 210mm !important;
+        height: 294mm !important;
+        max-height: 294mm !important;
+        box-shadow: none !important;
+        padding: 8.5mm 10.5mm 8mm !important;
         margin: 0 !important;
         display: flex !important;
         flex-direction: column !important;
         box-sizing: border-box !important;
-        page-break-after: always;
+        overflow: hidden !important;
+        border-top: 6px solid #1e293b !important;
+        background: #fff !important;
+        page-break-after: always !important;
+        break-after: page !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+      body.print-multi-mode .print-page-sheet:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+      .modern-header {
+        padding-bottom: 7px !important;
+        margin-bottom: 7px !important;
+      }
+      .doc-logo-color {
+        max-height: 50px !important;
+      }
+      .modern-doc-title {
+        font-size: 15.5pt !important;
+      }
+      table.meta-grid {
+        margin-bottom: 6px !important;
+        font-size: 7.9pt !important;
+      }
+      table.meta-grid td {
+        padding: 4px 7px !important;
+      }
+      table.items-grid thead th {
+        padding: 5.5px 6px !important;
+      }
+      table.items-grid tbody tr.item-row td {
+        padding: 3.5px 6px !important;
+        height: auto !important;
+      }
+      table.items-grid tfoot tr.total-row td {
+        padding: 5.5px 6px !important;
+        font-size: 8.4pt !important;
+      }
+      .doc-bottom-bar {
+        margin-top: 7px !important;
+        min-height: 74px !important;
+      }
+      .sig-box {
+        min-height: 72px !important;
+      }
+      .sig-img {
+        max-height: 58px !important;
       }
       @page { size: A4 portrait; margin: 0; }
     }
@@ -1037,6 +1186,34 @@
     <div id="a4Sheet" class="a4-sheet"></div>
   </main>
 </div>
+
+
+<div id="printChoiceModal" class="print-modal-backdrop" onclick="if(event.target===this) closePrintChoiceModal()">
+  <div class="print-modal-card">
+    <h3 class="print-modal-title">PDF / 인쇄 출력 대상 선택</h3>
+    <p class="print-modal-desc">커머셜 인보이스(CI)와 패킹 리스트(PL) 중 원하는 서류를 선택하거나, 두 서류를 한 번에 묶어 저장할 수 있습니다.</p>
+    <div class="print-choice-list">
+      <label class="print-choice-item">
+        <input type="radio" name="printTargetChoice" value="CI" checked />
+        <span>Commercial Invoice (CI)만 출력</span>
+      </label>
+      <label class="print-choice-item">
+        <input type="radio" name="printTargetChoice" value="PL" />
+        <span>Packing List (PL)만 출력</span>
+      </label>
+      <label class="print-choice-item">
+        <input type="radio" name="printTargetChoice" value="CI_AND_PL" />
+        <span>CI + PL 함께 출력 (한 PDF 파일에 순차 저장)</span>
+      </label>
+    </div>
+    <div class="print-modal-actions">
+      <button class="btn" onclick="closePrintChoiceModal()">취소</button>
+      <button class="btn btn-primary" onclick="confirmPrintTarget()">선택한 서류 인쇄 / PDF 저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="printMultiContainer"></div>
 
 <script>
 
@@ -2054,421 +2231,18 @@ function renderNamedPartyHtml(rawText, isShipper) {
 function renderPreview() {
   syncFormToCurrentDoc();
   const d = state.currentDoc;
-  const comp = state.company;
-  const items = d.items || [];
-  const packMode = d.packingMode || "PALLET";
-  const isBoxMode = (packMode === "BOXES");
-  const keyField = isBoxMode ? "boxId" : "palletId";
-  const units = isBoxMode ? (d.boxes || []) : (d.pallets || []);
-  const fullIncoterm = getFullIncoterm();
   const formattedPiDate = formatIsoToTradeDate(d.dateIso);
   const formattedCiPlDate = formatIsoToTradeDate(d.ciDateIso || d.dateIso);
-  const formattedDate = (currentDocMode === "PI") ? formattedPiDate : formattedCiPlDate;
   const formattedSailingDate = formatIsoToTradeDate(d.sailingDateIso);
 
   const hintEl = document.getElementById("docDateFormattedHint");
   if (hintEl) hintEl.textContent = "서류 표기: " + formattedPiDate;
   const ciHintEl = document.getElementById("ciDocDateFormattedHint");
   if (ciHintEl) ciHintEl.textContent = "서류 표기: " + formattedCiPlDate;
-
   const sailHintEl = document.getElementById("sailingDateFormattedHint");
   if (sailHintEl) sailHintEl.textContent = "서류 표기: " + formattedSailingDate;
 
-  const shipperName = (d.shipperName !== undefined && d.shipperName !== "") ? d.shipperName : comp.name;
-  const shipperAddr = (d.shipperAddress !== undefined && d.shipperAddress !== "") ? d.shipperAddress : comp.address;
-
-  const titleMap = {
-    PI: "PROFORMA INVOICE",
-    CI: "COMMERCIAL INVOICE",
-    PL: "PACKING LIST"
-  };
-  const subtitleMap = {
-    PI: "PROFORMA QUOTATION & ORDER CONFIRMATION",
-    CI: "EXPORT COMMERCIAL INVOICE",
-    PL: "EXPORT PACKING & WEIGHT SPECIFICATION"
-  };
-  const docTitle = titleMap[currentDocMode] || "COMMERCIAL INVOICE";
-  const docSub = subtitleMap[currentDocMode] || "";
-  const noLabel = currentDocMode === "PI" ? "PROFORMA NO. & DATE" :
-                  currentDocMode === "PL" ? "PACKING LIST NO. & DATE" :
-                  "INVOICE NO. & DATE";
-
-  const totalQty = items.reduce((s, x) => s + (parseFloat(x.qty) || 0), 0);
-  const totalAmount = items.reduce((s, x) => s + ((parseFloat(x.qty) || 0) * (parseFloat(x.price) || 0)), 0);
-  const totalNet = items.reduce((s, x) => s + ((parseFloat(x.qty) || 0) * (parseFloat(x.net) || 0)), 0);
-  const totalGross = items.reduce((s, x) => s + ((parseFloat(x.qty) || 0) * (parseFloat(x.gross) || 0)), 0);
-  const totalCbm = units.reduce((s, u) => s + calcUnitCbm(u), 0);
-
-  /* Header: BetterPrice color logo on left + modern title on right */
-  const headerHtml = `
-    <div class="modern-header">
-      <div class="modern-logo-wrap">
-        <img src="${COLOR_HEADER_LOGO}" class="doc-logo-color" alt="BetterPrice Logo" />
-      </div>
-      <div class="modern-title-wrap">
-        <div class="modern-doc-badge">${escapeHtml(fullIncoterm)} · ${escapeHtml(d.currency)}</div>
-        <h1 class="modern-doc-title">${docTitle}</h1>
-        <div class="modern-doc-sub">${docSub}</div>
-      </div>
-    </div>
-  `;
-
-  /* Top Meta Grid */
-  let metaHtml = "";
-  if (currentDocMode === "PI") {
-    metaHtml = `
-      <table class="meta-grid">
-        <colgroup>
-          <col style="width:20%"><col style="width:20%"><col style="width:30%"><col style="width:30%">
-        </colgroup>
-        <tr>
-          <td colspan="2" rowspan="3">
-            <span class="lbl">SHIPPER / EXPORTER</span>
-            ${renderNamedPartyHtml((shipperName ? shipperName + "\n" : "") + shipperAddr, true)}
-          </td>
-          <td colspan="2" class="accent-cell">
-            <span class="lbl">${noLabel}</span>
-            <span class="val-bold" style="font-size:10.5pt; color:#0f172a; display:inline-block; min-width:170px; white-space:nowrap;">${escapeHtml(d.docNo)}</span>
-            <span style="margin-left:10px; font-weight:600; color:#334155; white-space:nowrap;">${escapeHtml(formattedDate)}</span>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2">
-            <span class="lbl">PAYMENT &amp; TRADE TERMS</span>
-            <div>${escapeHtml(d.paymentTerms)} · <span class="val-bold">${escapeHtml(fullIncoterm)}</span></div>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2">
-            <span class="lbl">NOTIFY PARTY</span>
-            <div class="val-bold">${nl2br(d.notifyText)}</div>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2" rowspan="2">
-            <span class="lbl">BUYER / IMPORTER</span>
-            ${renderNamedPartyHtml(d.buyerText, false)}
-          </td>
-          <td colspan="2" rowspan="2">
-            <span class="lbl">REMARKS &amp; BANK ACCOUNT INFO</span>
-            <div style="font-size:8pt;">${nl2br(d.remarksText)}</div>
-          </td>
-        </tr>
-        <tr></tr>
-        <tr>
-          <td colspan="2">
-            <span class="lbl">PORT OF LOADING</span>
-            <div class="val-bold">${escapeHtml(d.portLoading)}</div>
-          </td>
-          <td colspan="2">
-            <span class="lbl">FINAL DESTINATION</span>
-            <div class="val-bold">${escapeHtml(d.portDest)}</div>
-          </td>
-        </tr>
-      </table>
-    `;
-  } else {
-    metaHtml = `
-      <table class="meta-grid">
-        <colgroup>
-          <col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%">
-        </colgroup>
-        <tr>
-          <td colspan="2" rowspan="3">
-            <span class="lbl">SHIPPER / EXPORTER</span>
-            ${renderNamedPartyHtml((shipperName ? shipperName + "\n" : "") + shipperAddr, true)}
-          </td>
-          <td colspan="2" class="accent-cell">
-            <span class="lbl">${noLabel}</span>
-            <span class="val-bold" style="font-size:9.8pt; color:#0f172a; display:inline-block; min-width:120px; white-space:nowrap;">${escapeHtml(d.docNo)}</span>
-            <span style="margin-left:6px; font-weight:600; color:#334155; white-space:nowrap;">${escapeHtml(formattedDate)}</span>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2">
-            <span class="lbl">${currentDocMode === "PL" ? "TERMS OF PAYMENT & DELIVERY" : "NO. & DATE OF L/C / PAYMENT"}</span>
-            <div>${escapeHtml(d.paymentTerms)} · <span class="val-bold">${escapeHtml(fullIncoterm)}</span></div>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2">
-            <span class="lbl">NOTIFY PARTY</span>
-            <div class="val-bold">${nl2br(d.notifyText)}</div>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2" rowspan="2">
-            <span class="lbl">${currentDocMode === "PL" ? "BUYER / IMPORTER / APPLICANT" : "BUYER / IMPORTER"}</span>
-            ${renderNamedPartyHtml(d.buyerText, false)}
-          </td>
-          <td colspan="2" rowspan="3">
-            <span class="lbl">REMARKS &amp; BANK ACCOUNT INFO</span>
-            <div style="font-size:8pt;">${nl2br(d.remarksText)}</div>
-          </td>
-        </tr>
-        <tr></tr>
-        <tr>
-          <td colspan="2">
-            <span class="lbl">CONSIGNEE</span>
-            <div class="val-bold">${nl2br(d.consigneeText)}</div>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span class="lbl">PORT OF LOADING</span>
-            <div class="val-bold">${escapeHtml(d.portLoading)}</div>
-          </td>
-          <td>
-            <span class="lbl">FINAL DESTINATION</span>
-            <div class="val-bold">${escapeHtml(d.portDest)}</div>
-          </td>
-          <td>
-            <span class="lbl">CARRIER / VESSEL</span>
-            <div class="val-bold">${escapeHtml(d.carrierText)}</div>
-          </td>
-          <td>
-            <span class="lbl">SAILING ON OR ABOUT</span>
-            <div class="val-bold">${escapeHtml(formattedSailingDate)}</div>
-          </td>
-        </tr>
-      </table>
-    `;
-  }
-
-  let tableHtml = "";
-  if (currentDocMode === "PL") {
-    const groupedGroups = [];
-    units.forEach(u => {
-      const uItems = items.filter(it => it[keyField] === u.id);
-      groupedGroups.push({ unit: u, items: uItems });
-    });
-    const unassigned = items.filter(it => !it[keyField] || !units.some(u => u.id === it[keyField]));
-    if (unassigned.length > 0) {
-      groupedGroups.push({ unit: null, items: unassigned });
-    }
-
-    let rowsHtml = "";
-    let runningBoxNo = 1;
-
-    groupedGroups.forEach((grp, gIdx) => {
-      const u = grp.unit;
-      const gItems = grp.items;
-      const uCbm = u ? calcUnitCbm(u).toFixed(3) : "";
-      const uLabel = u ? escapeHtml(u.label) : "-";
-      const uDimLine = u ? `<div class="plt-dim-sub">(${u.w}X${u.d}X${u.h})</div>` : "";
-      const palletFirstColHtml = `<div class="val-bold">${uLabel}</div>${uDimLine}`;
-
-      if (gItems.length === 0) {
-        const emptyBoxCol = isBoxMode ? `<div class="plt-dim-sub">${uLabel}</div>` : palletFirstColHtml;
-        rowsHtml += `
-          <tr class="item-row">
-            <td class="ctr">${emptyBoxCol}</td>
-            <td style="color:#64748b;">(No items assigned)</td>
-            <td class="num">0</td>
-            <td class="num">0.0</td>
-            <td class="num">0.0</td>
-            <td class="num val-bold">${uCbm}</td>
-          </tr>
-        `;
-      } else {
-        gItems.forEach((it, idx) => {
-          const qty = parseFloat(it.qty) || 0;
-          const intQty = Math.round(qty);
-          const nw = qty * (parseFloat(it.net) || 0);
-          const gw = qty * (parseFloat(it.gross) || 0);
-          const dispName = formatItemNameForDoc(it, currentDocMode, d.piLangMode);
-
-          let boxRangeText = "";
-          if (intQty > 0) {
-            const endBox = runningBoxNo + intQty - 1;
-            boxRangeText = (runningBoxNo === endBox) ? String(runningBoxNo) : (runningBoxNo + "-" + endBox);
-            runningBoxNo = endBox + 1;
-          }
-
-          const col1Cell = isBoxMode
-            ? `<div class="val-bold">${escapeHtml(boxRangeText)}</div>${idx === 0 ? `<div class="plt-dim-sub">(${u.w}X${u.d}X${u.h})</div>` : ""}`
-            : (idx === 0 ? palletFirstColHtml : "");
-
-          rowsHtml += `
-            <tr class="item-row">
-              <td class="ctr">${col1Cell}</td>
-              <td>${escapeHtml(dispName)}</td>
-              <td class="num">${qty.toLocaleString()}</td>
-              <td class="num">${nw.toFixed(1)}</td>
-              <td class="num">${gw.toFixed(1)}</td>
-              <td class="num val-bold">${idx === 0 ? uCbm : ""}</td>
-            </tr>
-          `;
-        });
-      }
-      if (gIdx < groupedGroups.length - 1) {
-        rowsHtml += `<tr class="item-row"><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>`;
-      }
-    });
-
-    const unitNoun = isBoxMode ? "BOX(ES)" : "PALLET(S)";
-    const firstColHeader = isBoxMode ? "C/NO. (BOX NO.)" : "SHIPPING MARK / PLT";
-
-    tableHtml = `
-      <div class="items-table-wrap">
-        <table class="items-grid">
-          <colgroup>
-            <col style="width:19%"><col style="width:37%"><col style="width:10%"><col style="width:11%"><col style="width:12%"><col style="width:11%">
-          </colgroup>
-          <thead>
-            <tr>
-              <th>${firstColHeader}</th>
-              <th>DESCRIPTION OF GOODS</th>
-              <th class="ctr">Q'TY<br/>(CTNS)</th>
-              <th class="ctr">NET WT.<br/>(KGS)</th>
-              <th class="ctr">GROSS WT.<br/>(KGS)</th>
-              <th class="ctr">VOLUME<br/>(CBM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-            <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-          </tbody>
-          <tfoot>
-            <tr class="total-row">
-              <td></td>
-              <td>TOTAL (${escapeHtml(fullIncoterm)})</td>
-              <td class="num">${totalQty.toLocaleString()}</td>
-              <td class="num">${totalNet.toFixed(1)}</td>
-              <td class="num">${totalGross.toFixed(1)}</td>
-              <td class="num">${totalCbm.toFixed(3)}</td>
-            </tr>
-            <tr class="unit-row">
-              <td></td>
-              <td style="font-size:7.5pt; color:#475569;">TOTAL ${units.length} ${unitNoun}</td>
-              <td class="ctr val-bold">CTNS</td>
-              <td class="ctr val-bold">KGS</td>
-              <td class="ctr val-bold">KGS</td>
-              <td class="ctr val-bold">CBM</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    `;
-  } else {
-    const combinedMap = new Map();
-    items.forEach(it => {
-      const key = (it.nameEn || "") + "||" + (it.nameKo || "") + "||" + (it.price || 0);
-      if (combinedMap.has(key)) {
-        const prev = combinedMap.get(key);
-        prev.qty += (parseFloat(it.qty) || 0);
-      } else {
-        combinedMap.set(key, {
-          nameKo: it.nameKo,
-          nameEn: it.nameEn,
-          qty: parseFloat(it.qty) || 0,
-          price: parseFloat(it.price) || 0
-        });
-      }
-    });
-    const invoiceItems = Array.from(combinedMap.values());
-
-    let runningBoxStart = 1;
-    let rowsHtml = `
-      <tr class="item-row">
-        <td class="ctr val-bold" style="color:#475569; font-size:7.6pt;">C/NO. 1 - ${totalQty}</td>
-        <td></td><td></td><td></td><td></td>
-      </tr>
-    `;
-
-    invoiceItems.forEach((it) => {
-      const qty = Math.round(it.qty);
-      const price = it.price;
-      const amt = it.qty * price;
-      const dispName = formatItemNameForDoc(it, currentDocMode, d.piLangMode);
-      let boxRangeStr = "";
-      if (qty > 0) {
-        const endBox = runningBoxStart + qty - 1;
-        boxRangeStr = (runningBoxStart === endBox) ? String(runningBoxStart) : (runningBoxStart + "-" + endBox);
-        runningBoxStart = endBox + 1;
-      }
-      rowsHtml += `
-        <tr class="item-row">
-          <td class="ctr val-bold">${escapeHtml(boxRangeStr)}</td>
-          <td>${escapeHtml(dispName)}</td>
-          <td class="num">${it.qty.toLocaleString()}</td>
-          <td class="num">${price.toLocaleString()}</td>
-          <td class="num">${amt.toLocaleString()}</td>
-        </tr>
-      `;
-    });
-
-    tableHtml = `
-      <div class="items-table-wrap">
-        <table class="items-grid">
-          <colgroup>
-            <col style="width:18%"><col style="width:42%"><col style="width:11%"><col style="width:14%"><col style="width:15%">
-          </colgroup>
-          <thead>
-            <tr>
-              <th>C/NO. (BOX NO.)</th>
-              <th>DESCRIPTION OF GOODS</th>
-              <th class="ctr">Q'TY</th>
-              <th class="ctr">UNIT PRICE<br/>(${escapeHtml(d.currency)})</th>
-              <th class="ctr">AMOUNT<br/>(${escapeHtml(d.currency)})</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-            <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
-          </tbody>
-          <tfoot>
-            <tr class="total-row">
-              <td></td>
-              <td>TOTAL (${escapeHtml(fullIncoterm)}) :</td>
-              <td class="num">${totalQty.toLocaleString()}</td>
-              <td></td>
-              <td class="num">${totalAmount.toLocaleString()}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    `;
-  }
-
-  let leftBottomHtml = "<div></div>";
-  if (currentDocMode === "PL") {
-    const lines = [];
-    if (d.bookingNo && d.bookingNo.trim()) {
-      lines.push("<div><strong>Booking No. :</strong> " + escapeHtml(d.bookingNo) + "</div>");
-    }
-    const yardParts = [];
-    if (d.yardAddress && d.yardAddress.trim()) {
-      yardParts.push("<div><strong>장치장 주소 :</strong> " + nl2br(d.yardAddress) + "</div>");
-    }
-    const contactBits = [];
-    if (d.yardContact && d.yardContact.trim()) contactBits.push("담당자: " + escapeHtml(d.yardContact));
-    if (d.yardPhone && d.yardPhone.trim()) contactBits.push("연락처: " + escapeHtml(d.yardPhone));
-    if (contactBits.length > 0) {
-      yardParts.push("<div>" + contactBits.join(" &nbsp;|&nbsp; ") + "</div>");
-    }
-    if (d.yardNotes && d.yardNotes.trim()) {
-      yardParts.push("<div style='color:#475569;'>기타사항: " + nl2br(d.yardNotes) + "</div>");
-    }
-    if (yardParts.length > 0) {
-      lines.push('<div class="yard-info-box">' + yardParts.join("") + "</div>");
-    }
-    leftBottomHtml = '<div class="booking-note">' + lines.join("") + "</div>";
-  }
-
-  document.getElementById("a4Sheet").innerHTML = `
-    ${headerHtml}
-    ${metaHtml}
-    ${tableHtml}
-
-    <div class="doc-bottom-bar">
-      ${leftBottomHtml}
-      <div class="sig-box">
-        <span class="lbl">AUTHORIZED SIGNATURE</span>
-        <img src="${FIXED_HEADER_LOGO}" class="sig-img" alt="Signature" />
-      </div>
-    </div>
-  `;
+  document.getElementById("a4Sheet").innerHTML = buildSheetInnerHtmlForMode(currentDocMode);
 }
 
 async function connectOneDriveFolder() {
@@ -2620,6 +2394,481 @@ function updateImageAsset(kind, ev) {
 
 
 
+function buildSheetInnerHtmlForMode(targetMode) {
+  const d = state.currentDoc;
+  const comp = state.company;
+  const items = d.items || [];
+  const packMode = d.packingMode || "PALLET";
+  const isBoxMode = (packMode === "BOXES");
+  const keyField = isBoxMode ? "boxId" : "palletId";
+  const units = isBoxMode ? (d.boxes || []) : (d.pallets || []);
+  const fullIncoterm = getFullIncoterm();
+  const formattedPiDate = formatIsoToTradeDate(d.dateIso);
+  const formattedCiPlDate = formatIsoToTradeDate(d.ciDateIso || d.dateIso);
+  const formattedDate = (targetMode === "PI") ? formattedPiDate : formattedCiPlDate;
+  const formattedSailingDate = formatIsoToTradeDate(d.sailingDateIso);
+
+  const shipperName = (d.shipperName !== undefined && d.shipperName !== "") ? d.shipperName : comp.name;
+  const shipperAddr = (d.shipperAddress !== undefined && d.shipperAddress !== "") ? d.shipperAddress : comp.address;
+
+  const titleMap = {
+    PI: "PROFORMA INVOICE",
+    CI: "COMMERCIAL INVOICE",
+    PL: "PACKING LIST"
+  };
+  const subtitleMap = {
+    PI: "PROFORMA QUOTATION & ORDER CONFIRMATION",
+    CI: "EXPORT COMMERCIAL INVOICE",
+    PL: "EXPORT PACKING & WEIGHT SPECIFICATION"
+  };
+  const docTitle = titleMap[targetMode] || "COMMERCIAL INVOICE";
+  const docSub = subtitleMap[targetMode] || "";
+  const noLabel = targetMode === "PI" ? "PROFORMA NO. & DATE" :
+                  targetMode === "PL" ? "PACKING LIST NO. & DATE" :
+                  "INVOICE NO. & DATE";
+
+  const totalQty = items.reduce((s, x) => s + (parseFloat(x.qty) || 0), 0);
+  const totalAmount = items.reduce((s, x) => s + ((parseFloat(x.qty) || 0) * (parseFloat(x.price) || 0)), 0);
+  const totalNet = items.reduce((s, x) => s + ((parseFloat(x.qty) || 0) * (parseFloat(x.net) || 0)), 0);
+  const totalGross = items.reduce((s, x) => s + ((parseFloat(x.qty) || 0) * (parseFloat(x.gross) || 0)), 0);
+  const totalCbm = units.reduce((s, u) => s + calcUnitCbm(u), 0);
+
+  const headerHtml = `
+    <div class="modern-header">
+      <div class="modern-logo-wrap">
+        <img src="${COLOR_HEADER_LOGO}" class="doc-logo-color" alt="BetterPrice Logo" />
+      </div>
+      <div class="modern-title-wrap">
+        <div class="modern-doc-badge">${escapeHtml(fullIncoterm)} · ${escapeHtml(d.currency)}</div>
+        <h1 class="modern-doc-title">${docTitle}</h1>
+        <div class="modern-doc-sub">${docSub}</div>
+      </div>
+    </div>
+  `;
+
+  let metaHtml = "";
+  if (targetMode === "PI") {
+    metaHtml = `
+      <table class="meta-grid">
+        <colgroup>
+          <col style="width:20%"><col style="width:20%"><col style="width:30%"><col style="width:30%">
+        </colgroup>
+        <tr>
+          <td colspan="2" rowspan="3">
+            <span class="lbl">SHIPPER / EXPORTER</span>
+            ${renderNamedPartyHtml((shipperName ? shipperName + "\n" : "") + shipperAddr, true)}
+          </td>
+          <td colspan="2" class="accent-cell">
+            <span class="lbl">${noLabel}</span>
+            <span class="val-bold" style="font-size:10.5pt; color:#0f172a; display:inline-block; min-width:170px; white-space:nowrap;">${escapeHtml(d.docNo)}</span>
+            <span style="margin-left:10px; font-weight:600; color:#334155; white-space:nowrap;">${escapeHtml(formattedDate)}</span>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <span class="lbl">PAYMENT &amp; TRADE TERMS</span>
+            <div>${escapeHtml(d.paymentTerms)} · <span class="val-bold">${escapeHtml(fullIncoterm)}</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <span class="lbl">NOTIFY PARTY</span>
+            <div class="val-bold">${nl2br(d.notifyText)}</div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" rowspan="2">
+            <span class="lbl">BUYER / IMPORTER</span>
+            ${renderNamedPartyHtml(d.buyerText, false)}
+          </td>
+          <td colspan="2" rowspan="2">
+            <span class="lbl">REMARKS &amp; BANK ACCOUNT INFO</span>
+            <div style="font-size:8pt;">${nl2br(d.remarksText)}</div>
+          </td>
+        </tr>
+        <tr></tr>
+        <tr>
+          <td colspan="2">
+            <span class="lbl">PORT OF LOADING</span>
+            <div class="val-bold">${escapeHtml(d.portLoading)}</div>
+          </td>
+          <td colspan="2">
+            <span class="lbl">FINAL DESTINATION</span>
+            <div class="val-bold">${escapeHtml(d.portDest)}</div>
+          </td>
+        </tr>
+      </table>
+    `;
+  } else {
+    metaHtml = `
+      <table class="meta-grid">
+        <colgroup>
+          <col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%">
+        </colgroup>
+        <tr>
+          <td colspan="2" rowspan="3">
+            <span class="lbl">SHIPPER / EXPORTER</span>
+            ${renderNamedPartyHtml((shipperName ? shipperName + "\n" : "") + shipperAddr, true)}
+          </td>
+          <td colspan="2" class="accent-cell">
+            <span class="lbl">${noLabel}</span>
+            <span class="val-bold" style="font-size:9.8pt; color:#0f172a; display:inline-block; min-width:120px; white-space:nowrap;">${escapeHtml(d.docNo)}</span>
+            <span style="margin-left:6px; font-weight:600; color:#334155; white-space:nowrap;">${escapeHtml(formattedDate)}</span>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <span class="lbl">${targetMode === "PL" ? "TERMS OF PAYMENT & DELIVERY" : "NO. & DATE OF L/C / PAYMENT"}</span>
+            <div>${escapeHtml(d.paymentTerms)} · <span class="val-bold">${escapeHtml(fullIncoterm)}</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <span class="lbl">NOTIFY PARTY</span>
+            <div class="val-bold">${nl2br(d.notifyText)}</div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" rowspan="2">
+            <span class="lbl">${targetMode === "PL" ? "BUYER / IMPORTER / APPLICANT" : "BUYER / IMPORTER"}</span>
+            ${renderNamedPartyHtml(d.buyerText, false)}
+          </td>
+          <td colspan="2" rowspan="3">
+            <span class="lbl">REMARKS &amp; BANK ACCOUNT INFO</span>
+            <div style="font-size:8pt;">${nl2br(d.remarksText)}</div>
+          </td>
+        </tr>
+        <tr></tr>
+        <tr>
+          <td colspan="2">
+            <span class="lbl">CONSIGNEE</span>
+            <div class="val-bold">${nl2br(d.consigneeText)}</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="lbl">PORT OF LOADING</span>
+            <div class="val-bold">${escapeHtml(d.portLoading)}</div>
+          </td>
+          <td>
+            <span class="lbl">FINAL DESTINATION</span>
+            <div class="val-bold">${escapeHtml(d.portDest)}</div>
+          </td>
+          <td>
+            <span class="lbl">CARRIER / VESSEL</span>
+            <div class="val-bold">${escapeHtml(d.carrierText)}</div>
+          </td>
+          <td>
+            <span class="lbl">SAILING ON OR ABOUT</span>
+            <div class="val-bold">${escapeHtml(formattedSailingDate)}</div>
+          </td>
+        </tr>
+      </table>
+    `;
+  }
+
+  let tableHtml = "";
+  if (targetMode === "PL") {
+    const groupedGroups = [];
+    units.forEach(u => {
+      const uItems = items.filter(it => it[keyField] === u.id);
+      groupedGroups.push({ unit: u, items: uItems });
+    });
+    const unassigned = items.filter(it => !it[keyField] || !units.some(u => u.id === it[keyField]));
+    if (unassigned.length > 0) {
+      groupedGroups.push({ unit: null, items: unassigned });
+    }
+
+    let rowsHtml = "";
+    let runningBoxNo = 1;
+
+    groupedGroups.forEach((grp, gIdx) => {
+      const u = grp.unit;
+      const gItems = grp.items;
+      const uCbm = u ? calcUnitCbm(u).toFixed(3) : "";
+      const uLabel = u ? escapeHtml(u.label) : "-";
+      const uDimLine = u ? `<div class="plt-dim-sub">(${u.w}X${u.d}X${u.h})</div>` : "";
+      const palletFirstColHtml = `<div class="val-bold">${uLabel}</div>${uDimLine}`;
+
+      if (gItems.length === 0) {
+        const emptyBoxCol = isBoxMode ? `<div class="plt-dim-sub">${uLabel}</div>` : palletFirstColHtml;
+        rowsHtml += `
+          <tr class="item-row">
+            <td class="ctr">${emptyBoxCol}</td>
+            <td style="color:#64748b;">(No items assigned)</td>
+            <td class="num">0</td>
+            <td class="num">0.0</td>
+            <td class="num">0.0</td>
+            <td class="num val-bold">${uCbm}</td>
+          </tr>
+        `;
+      } else {
+        gItems.forEach((it, idx) => {
+          const qty = parseFloat(it.qty) || 0;
+          const intQty = Math.round(qty);
+          const nw = qty * (parseFloat(it.net) || 0);
+          const gw = qty * (parseFloat(it.gross) || 0);
+          const dispName = formatItemNameForDoc(it, targetMode, d.piLangMode);
+
+          let boxRangeText = "";
+          if (intQty > 0) {
+            const endBox = runningBoxNo + intQty - 1;
+            boxRangeText = (runningBoxNo === endBox) ? String(runningBoxNo) : (runningBoxNo + "-" + endBox);
+            runningBoxNo = endBox + 1;
+          }
+
+          const col1Cell = isBoxMode
+            ? `<div class="val-bold">${escapeHtml(boxRangeText)}</div>${idx === 0 ? `<div class="plt-dim-sub">(${u.w}X${u.d}X${u.h})</div>` : ""}`
+            : (idx === 0 ? palletFirstColHtml : "");
+
+          rowsHtml += `
+            <tr class="item-row">
+              <td class="ctr">${col1Cell}</td>
+              <td>${escapeHtml(dispName)}</td>
+              <td class="num">${qty.toLocaleString()}</td>
+              <td class="num">${nw.toFixed(1)}</td>
+              <td class="num">${gw.toFixed(1)}</td>
+              <td class="num val-bold">${idx === 0 ? uCbm : ""}</td>
+            </tr>
+          `;
+        });
+      }
+      if (gIdx < groupedGroups.length - 1) {
+        rowsHtml += `<tr class="item-row"><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>`;
+      }
+    });
+
+    const unitNoun = isBoxMode ? "BOX(ES)" : "PALLET(S)";
+    const firstColHeader = isBoxMode ? "C/NO. (BOX NO.)" : "SHIPPING MARK / PLT";
+
+    tableHtml = `
+      <div class="items-table-wrap">
+        <table class="items-grid">
+          <colgroup>
+            <col style="width:19%"><col style="width:37%"><col style="width:10%"><col style="width:11%"><col style="width:12%"><col style="width:11%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>${firstColHeader}</th>
+              <th>DESCRIPTION OF GOODS</th>
+              <th class="ctr">Q'TY<br/>(CTNS)</th>
+              <th class="ctr">NET WT.<br/>(KGS)</th>
+              <th class="ctr">GROSS WT.<br/>(KGS)</th>
+              <th class="ctr">VOLUME<br/>(CBM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+            <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td></td>
+              <td>TOTAL (${escapeHtml(fullIncoterm)})</td>
+              <td class="num">${totalQty.toLocaleString()}</td>
+              <td class="num">${totalNet.toFixed(1)}</td>
+              <td class="num">${totalGross.toFixed(1)}</td>
+              <td class="num">${totalCbm.toFixed(3)}</td>
+            </tr>
+            <tr class="unit-row">
+              <td></td>
+              <td style="font-size:7.5pt; color:#475569;">TOTAL ${units.length} ${unitNoun}</td>
+              <td class="ctr val-bold">CTNS</td>
+              <td class="ctr val-bold">KGS</td>
+              <td class="ctr val-bold">KGS</td>
+              <td class="ctr val-bold">CBM</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    `;
+  } else {
+    const combinedMap = new Map();
+    items.forEach(it => {
+      const key = (it.nameEn || "") + "||" + (it.nameKo || "") + "||" + (it.price || 0);
+      if (combinedMap.has(key)) {
+        const prev = combinedMap.get(key);
+        prev.qty += (parseFloat(it.qty) || 0);
+      } else {
+        combinedMap.set(key, {
+          nameKo: it.nameKo,
+          nameEn: it.nameEn,
+          qty: parseFloat(it.qty) || 0,
+          price: parseFloat(it.price) || 0
+        });
+      }
+    });
+    const invoiceItems = Array.from(combinedMap.values());
+
+    let runningBoxStart = 1;
+    let rowsHtml = `
+      <tr class="item-row">
+        <td class="ctr val-bold" style="color:#475569; font-size:7.6pt;">C/NO. 1 - ${totalQty}</td>
+        <td></td><td></td><td></td><td></td>
+      </tr>
+    `;
+
+    invoiceItems.forEach((it) => {
+      const qty = Math.round(it.qty);
+      const price = it.price;
+      const amt = it.qty * price;
+      const dispName = formatItemNameForDoc(it, targetMode, d.piLangMode);
+      let boxRangeStr = "";
+      if (qty > 0) {
+        const endBox = runningBoxStart + qty - 1;
+        boxRangeStr = (runningBoxStart === endBox) ? String(runningBoxStart) : (runningBoxStart + "-" + endBox);
+        runningBoxStart = endBox + 1;
+      }
+      rowsHtml += `
+        <tr class="item-row">
+          <td class="ctr val-bold">${escapeHtml(boxRangeStr)}</td>
+          <td>${escapeHtml(dispName)}</td>
+          <td class="num">${it.qty.toLocaleString()}</td>
+          <td class="num">${price.toLocaleString()}</td>
+          <td class="num">${amt.toLocaleString()}</td>
+        </tr>
+      `;
+    });
+
+    tableHtml = `
+      <div class="items-table-wrap">
+        <table class="items-grid">
+          <colgroup>
+            <col style="width:18%"><col style="width:42%"><col style="width:11%"><col style="width:14%"><col style="width:15%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>C/NO. (BOX NO.)</th>
+              <th>DESCRIPTION OF GOODS</th>
+              <th class="ctr">Q'TY</th>
+              <th class="ctr">UNIT PRICE<br/>(${escapeHtml(d.currency)})</th>
+              <th class="ctr">AMOUNT<br/>(${escapeHtml(d.currency)})</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+            <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td></td>
+              <td>TOTAL (${escapeHtml(fullIncoterm)}) :</td>
+              <td class="num">${totalQty.toLocaleString()}</td>
+              <td></td>
+              <td class="num">${totalAmount.toLocaleString()}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    `;
+  }
+
+  let leftBottomHtml = "<div></div>";
+  if (targetMode === "PL") {
+    const lines = [];
+    if (d.bookingNo && d.bookingNo.trim()) {
+      lines.push("<div><strong>Booking No. :</strong> " + escapeHtml(d.bookingNo) + "</div>");
+    }
+    const yardParts = [];
+    if (d.yardAddress && d.yardAddress.trim()) {
+      yardParts.push("<div><strong>장치장 주소 :</strong> " + nl2br(d.yardAddress) + "</div>");
+    }
+    const contactBits = [];
+    if (d.yardContact && d.yardContact.trim()) contactBits.push("담당자: " + escapeHtml(d.yardContact));
+    if (d.yardPhone && d.yardPhone.trim()) contactBits.push("연락처: " + escapeHtml(d.yardPhone));
+    if (contactBits.length > 0) {
+      yardParts.push("<div>" + contactBits.join(" &nbsp;|&nbsp; ") + "</div>");
+    }
+    if (d.yardNotes && d.yardNotes.trim()) {
+      yardParts.push("<div style='color:#475569;'>기타사항: " + nl2br(d.yardNotes) + "</div>");
+    }
+    if (yardParts.length > 0) {
+      lines.push('<div class="yard-info-box">' + yardParts.join("") + "</div>");
+    }
+    leftBottomHtml = '<div class="booking-note">' + lines.join("") + "</div>";
+  }
+
+  return `
+    ${headerHtml}
+    ${metaHtml}
+    ${tableHtml}
+
+    <div class="doc-bottom-bar">
+      ${leftBottomHtml}
+      <div class="sig-box">
+        <span class="lbl">AUTHORIZED SIGNATURE</span>
+        <img src="${FIXED_HEADER_LOGO}" class="sig-img" alt="Signature" />
+      </div>
+    </div>
+  `;
+}
+
+function openPrintChoiceModal(defaultChoice) {
+  const modal = document.getElementById("printChoiceModal");
+  if (!modal) return;
+  const radios = modal.querySelectorAll('input[name="printTargetChoice"]');
+  radios.forEach(r => {
+    r.checked = (r.value === defaultChoice);
+  });
+  modal.classList.add("open");
+}
+
+function closePrintChoiceModal() {
+  const modal = document.getElementById("printChoiceModal");
+  if (modal) modal.classList.remove("open");
+}
+
+function executePrintWithModes(modesArray) {
+  const multiEl = document.getElementById("printMultiContainer");
+  if (!modesArray || modesArray.length === 0) return;
+
+  if (modesArray.length === 1) {
+    const targetMode = modesArray[0];
+    setDocMode(targetMode);
+    renderPreview();
+    if (multiEl) multiEl.innerHTML = "";
+    document.body.classList.remove("print-multi-mode");
+    document.body.classList.add("print-single-mode");
+  } else {
+    if (multiEl) {
+      multiEl.innerHTML = modesArray.map(m =>
+        `<section class="print-page-sheet">${buildSheetInnerHtmlForMode(m)}</section>`
+      ).join("");
+    }
+    document.body.classList.remove("print-single-mode");
+    document.body.classList.add("print-multi-mode");
+  }
+
+  const cleanup = () => {
+    document.body.classList.remove("print-single-mode");
+    document.body.classList.remove("print-multi-mode");
+    if (multiEl) multiEl.innerHTML = "";
+    window.removeEventListener("afterprint", cleanup);
+  };
+  window.addEventListener("afterprint", cleanup);
+
+  try {
+    window.focus();
+    window.print();
+  } catch (err) {
+    cleanup();
+    alert("인쇄 창을 열 수 없습니다. 키보드에서 Ctrl + P 를 눌러 PDF로 저장해 주세요.");
+  }
+}
+
+function confirmPrintTarget() {
+  const selected = document.querySelector('input[name="printTargetChoice"]:checked');
+  const val = selected ? selected.value : "CI";
+  closePrintChoiceModal();
+  setTimeout(() => {
+    if (val === "CI_AND_PL") {
+      executePrintWithModes(["CI", "PL"]);
+    } else {
+      executePrintWithModes([val]);
+    }
+  }, 60);
+}
+
 function printExportDocument() {
   const sheet = document.getElementById('a4Sheet');
   if (!sheet || !sheet.innerHTML.trim()) {
@@ -2630,12 +2879,13 @@ function printExportDocument() {
     if (typeof persistLocal === 'function') persistLocal();
     if (typeof renderPreview === 'function') renderPreview();
   } catch (_) {}
-  try {
-    window.focus();
-    window.print();
-  } catch (err) {
-    alert('인쇄 창을 열 수 없습니다. 키보드에서 Ctrl + P 를 눌러 PDF로 저장해 주세요.');
+
+  if (currentDocMode === "CI" || currentDocMode === "PL") {
+    openPrintChoiceModal(currentDocMode);
+    return;
   }
+
+  executePrintWithModes([currentDocMode]);
 }
 
 function fixLogoAndSigPosition() {
